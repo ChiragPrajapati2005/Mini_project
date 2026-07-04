@@ -1,0 +1,19 @@
+.raone{
+   font-family : 'Orbitron' , 'sans-serif';
+   letter-spacing : 2px;
+   text-transform : uppercase;
+   color : #fff;
+}
+
+.raone2{
+   font-family : 'Orbitron' , 'sans-serif';
+   letter-spacing : 0.5px;
+   text-transform : uppercase;
+   color : #fff;
+}
+.raone3{
+   font-family : 'Orbitron' , 'sans-serif';
+   letter-spacing : 0.5px;
+   text-transform : lowercase;
+   color : #fff;
+}

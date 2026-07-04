@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel ="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+   <div class="raone w-full h-screen bg-zinc-900 text-white p-10 ">
+    <div class="class flex justify-end w-full gap-4 px-15">
+      <a class="bg-blue-500 rounded-md px-2 py-1 hover:bg-blue-700" href="/login">Login</a>
+    </div>
+      <h1 class="text-3xl font-bold ">Upload Document</h1>
+      <form class="" autocomplete="off" action="/upload" method="post" enctype="multipart/form-data">
+         
+         <input class="" type="file" name="document" />
+         <input class="px-5 py-2 bg-blue-500 hover:bg-blue-600 text-white font-bold border border-blue-700 rounded" type="submit" value="upload"/>
+      </form>
+   </div>
+  </body>
+</html>
+

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel ="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+   <div class="raone w-full h-full p-10 bg-zinc-900 text-white">
+    <div class="flex justify-end gap-5">
+      <a class="bg-red-500 px-3 py-1 rounded-md" href="/logout">Logout</a>
+    </div>
+    <div class="class flex items-start gap-4">
+      <div class="w-10 h-10  rounded-md">
+        <a href="/test">
+        <img src="/images/uploads/<%= user.Profilepic %>" alt="Profile Picture" class="w-full h-full object-cover rounded-md" />
+      </div>
+      <div><h1 class="text-3xl font-bold ">hello, <%= user.name %></h1></div>
+    
+      </div>
+      <h4 class="mt-2">you can create a new post</h4>
+      <form action="/post" method="POST" class="flex flex-col gap-3 mt-5 items-start">
+         <textarea placeholder="Write anything you want" name="content" class="w-1/3 resize-none outline-none bg-transparent border-2 border-zinc-800 rounded-md p-3"></textarea>
+         <input type="submit" value="post" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md">
+      </form>
+      <div class="mt-15 posts">
+        <h2 class="text-zinc-300">Your Posts</h2>
+        <div class="postContainer">
+         <% user.posts.reverse().forEach(function(post){ %>
+           <div class="post raone2 w-1/3 p-3 bg-zinc-800 border-2 border-zinc-800 rounded-md mt-3">
+            <h5 class="text-blue-500 mb-2">@<%= user.username %></h5>
+            <p class="text-sm tracker-tight"><%= post.content %></p>
+            <small class="raone3 inline-block mt-2"><%= post.likes.length %> likes</small>
+
+            <div class="like  mt-0.5">
+              <a href="/like/<%= post._id %>" class="text-blue-500 hover:text-blue-700">
+                <% if(post.likes.indexOf(user._id) === -1){ %>
+                  Like
+                <% } else { %>
+                  Unlike
+                <% } %>
+              </a>
+              <a href="/edit/<%= post._id %>" class="text-zinc-500 hover:text-zinc-700 ml-4">Edit</a>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+   </div>
+  </body>
+</html>
+

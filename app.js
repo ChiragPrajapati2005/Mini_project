@@ -1,3 +1,6 @@
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+require("dotenv").config();
 const express = require("express");
 const app = express();
 const userModel = require("./models/user.js");
@@ -11,7 +14,6 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
-
 const multerconfig = require("./config/multerconfig");
 
 
@@ -145,6 +147,7 @@ function isloggedIn(req, res, next) {
   next();
 }
 
-app.listen(3000, () => {
-  console.log("Server is running on port 3000");
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
 });

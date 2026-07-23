@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-mongoose.connect('mongodb://localhost:27017/Myapp')
+mongoose.connect(process.env.MONGOURI)
 
 const userSchema = new mongoose.Schema({
     name : String,
